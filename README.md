@@ -11,4 +11,4 @@ npm run dev
 
 ## Deployment
 
-Pushes to `main` build and deploy the static export through GitHub Pages. The custom domain is `exhibits.scottfordhouseinc.com`.
+Pushes to `main` build and deploy the static export through GitHub Pages. The custom domain is `exhibit.scottfordhouseinc.com`.

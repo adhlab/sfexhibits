@@ -1,4 +1,4 @@
-import { Photograph, ListeningRoom } from "./gallery";
+import { Gallery, Album, Index, Photograph, ListeningRoom, Progress } from "./gallery";
 import "./gallery.css";
 import Image from "next/image";
 
@@ -222,8 +222,12 @@ const zoneDetails: Record<string, { story: string[]; highlights: string[]; revea
   },
 };
 
+const prints = zones.map(({ id, title, alt, caption, credit, image }) =>
+  ({ id, title, alt, caption, credit, src: asset(image) }));
+
 export default function Home() {
   return (
+    <Gallery prints={prints}>
     <main id="top" className="guide-page">
       <a className="guide-skip" href="#journey">Skip to the journey</a>
       <header className="guide-header">
@@ -235,32 +239,24 @@ export default function Home() {
           <a href="#listen">Listen</a>
           <a href="#visit">Visit</a>
         </nav>
+        <Progress />
       </header>
 
       <section className="cover" aria-labelledby="opening-title">
+        <svg aria-hidden="true" className="currents" viewBox="0 0 1400 260" preserveAspectRatio="none">
+          {Array.from({ length: 18 }, (_, i) => <path key={i} d={`M0 ${90+i*10} C450 ${350-i*6}, 720 ${i*14-125}, 1400 ${110+i*10}`} />)}
+        </svg>
         <div>
           <p className="folio">Farish Street · Jackson, Mississippi</p>
           <h1 id="opening-title"><Image src={asset("/images/those-who-stayed/wordmark-white.png")} width={1056} height={274} alt="Those Who Stayed" preload /></h1>
-          <p>Who kept a neighborhood together? Follow the Scott-Ford family from the front porch to the streets of Black Jackson.</p>
+          <p><em>Who kept a neighborhood together?</em> Follow the Scott-Ford family from the front porch to the streets of Black Jackson.</p>
           <a href="#living-room">Begin the tour <span aria-hidden="true">↓</span></a>
-          <a href="#journey">Browse all ten zones</a>
+          <a href="#journey">Browse all zones</a>
         </div>
-        <figure>
-          <Image src={asset(zones[7].image)} width={2000} height={1267} alt={zones[7].alt} preload />
-          <figcaption>{zones[7].caption}</figcaption>
-        </figure>
+        <Album />
       </section>
 
-      <nav id="journey" className="plates" aria-labelledby="contents-title">
-        <p className="folio">Exhibition guide</p>
-        <h2 id="contents-title">Find your place in the gallery</h2>
-        <div>
-          {zones.map(zone => <a key={zone.id} href={`#${zone.id}`}>
-            <Image src={asset(zone.image)} alt="" width={80} height={80} />
-            <span>{zone.number}</span>{zone.title}
-          </a>)}
-        </div>
-      </nav>
+      <Index />
 
       <div className="guide-zones">
         {zones.map((zone, index) => {
@@ -268,7 +264,7 @@ export default function Home() {
           const details = zoneDetails[zone.id];
           return (
             <section id={zone.id} className={`guide-zone tone-${zone.tone}`} key={zone.id} aria-labelledby={`${zone.id}-title`}>
-              <Photograph src={asset(zone.image)} alt={zone.alt} caption={zone.caption} credit={zone.credit} />
+              <Photograph index={index} />
               <div className="zone-copy">
                 <div className="zone-number"><span>Zone</span>{zone.number}</div>
                 <p className="guide-kicker">{zone.eyebrow}</p>
@@ -292,7 +288,7 @@ export default function Home() {
                   </div>
                 </details>
                 <aside><span>While you’re here</span><p>{zone.prompt}</p></aside>
-                <a className="return-index" href="#journey">All zones ↑</a>
+                <a className="return-index" href="#journey">Back to all zones ↑</a>
                 {next && <a className="zone-next" href={`#${next.id}`}>Next: {next.title} <span aria-hidden="true">↓</span></a>}
               </div>
             </section>
@@ -328,5 +324,6 @@ export default function Home() {
         <a href="#top">Back to the beginning ↑</a>
       </footer>
     </main>
+    </Gallery>
   );
 }
