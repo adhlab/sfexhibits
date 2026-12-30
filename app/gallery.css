@@ -1,0 +1,68 @@
+.guide-page { font-family: var(--font-inter), sans-serif; }
+.guide-page .guide-header { position: sticky; top: 0; height: 72px; padding: 10px 5vw; gap: 12px; }
+.guide-page .guide-logo { width: min(185px, 36vw); }
+.guide-page .guide-header nav a { display: block; font-weight: 650; letter-spacing: .05em; }
+.guide-page [id] { scroll-margin-top: 80px; }
+.guide-page :focus-visible { outline: 3px solid #cb752b; outline-offset: 4px; }
+.cover { display: grid; grid-template-columns: 46% 54%; align-items: center; background: #102650; color: #fff6e6; }
+.cover > div { padding: 6vw 4vw 6vw 6vw; }
+.folio { font: 700 12px/1.6 var(--font-inter), sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.cover .folio, #listen .folio { color: #f6c57b; }
+.cover h1 { margin: 20px -1.5% 16px; }
+.cover img { width: 100%; height: auto; }
+.cover h1 + p { font: 400 clamp(22px,2vw,34px)/1.35 Georgia,serif; max-width: 30em; margin-bottom: 24px; }
+.cover a { display: inline-flex; gap: 24px; font-weight: 600; font-size: 14px; padding: 15px 0; text-decoration: underline; text-underline-offset: 5px; }
+.cover a:first-of-type { background: #f5c17b; color: #102650; padding: 15px 20px; margin-right: 24px; text-decoration: none; }
+.cover figure { margin: 0; padding: 4vw 5vw 4vw 0; }
+.cover figcaption { font: italic 15px/1.5 Georgia,serif; margin-top: 12px; }
+.plates { padding: 56px 6vw 72px; color: #102650; background: #f1e7d5; }
+.plates h2, .guide-page .zone-copy h2, .guide-page .guide-visit h2, .guide-page .water-closing h2 {
+  font: 400 clamp(36px,4vw,68px)/1.06 Georgia,serif; text-transform: none; letter-spacing: -.035em; overflow-wrap: anywhere;
+}
+.plates h2 { margin: 12px 0 32px; }
+.plates > div { display: grid; grid-template-columns: repeat(2,1fr); column-gap: 5vw; }
+.plates a { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid #10265040; font: 20px/1.2 Georgia,serif; }
+.plates a:hover, .cover a:hover { text-decoration: underline; }
+.plates span { color: #76512e; font: 600 13px var(--font-inter); }
+.plates img { width: 64px; height: 64px; object-fit: cover; }
+.guide-page .guide-zone { grid-template-columns: 44% minmax(0,1fr); }
+.guide-page .guide-zone:nth-child(even) { grid-template-columns: minmax(0,1fr) 44%; }
+.print { margin: 0; padding: 12px; background: white; box-shadow: 0 12px 36px #281d101c; align-self: start; }
+.print button { cursor: pointer; }
+.print > button { display: block; position: relative; width: 100%; cursor: zoom-in; }
+.print span { position: absolute; right: 0; bottom: 0; color: white; background: #102650; padding: 9px 14px; font-size: 13px; }
+.print img { width: 100%; height: auto; max-height: 60svh; object-fit: contain; }
+.print figcaption { padding: 16px 6px 6px; font: italic 18px/1.4 Georgia,serif; }
+.print small, #listen small { display: block; margin: 8px 0; font: 13px/1.5 var(--font-inter); }
+body:has(.print dialog[open]) { overflow: hidden; }
+.print dialog { margin: auto; background: #101c32; color: white; width: 96vw; padding: 14px; }
+.print dialog::backdrop { background: #071124ed; }
+.print dialog div { display: flex; justify-content: space-between; }
+.print dialog button { padding: 12px; }
+.print dialog section { overflow: auto; height: 70dvh; }
+.print dialog img { height: 100%; max-height: none; }
+.print .magnified img { width: max(160%, 1000px); height: auto; max-width: none; }
+.print dialog p { text-align: center; margin-top: 12px; }
+#listen { background: #123f40; color: white; padding: 24px; margin: 16px 0; }
+#listen h3 { font: 34px Georgia,serif; margin: 8px 0 20px; }
+#listen details { border-top: 1px solid #ffffff55; padding: 16px 0; }
+#listen summary { cursor: pointer; font-weight: 600; }
+#listen audio { width: 100%; }
+#listen details p { margin: 16px 0; }
+#listen a, .return-index { display: inline-block; margin: 12px 16px 0 0; text-decoration: underline; font-size: 14px; }
+@media (min-width: 801px) {
+  .print { position: sticky; top: 96px; }
+}
+@media (max-width: 800px) {
+  .guide-page .guide-header nav { gap: 3vw; }
+  .guide-page .guide-header nav a { font-size: 11px; letter-spacing: 0; }
+  .cover, .plates > div, .guide-page .guide-zone, .guide-page .guide-zone:nth-child(even) { grid-template-columns: minmax(0,1fr); }
+  .cover > div { padding: 40px 6vw 20px; }
+  .cover figure { padding: 0 6vw 32px; }
+  .cover a { font-size: 13px; }
+  .cover a:first-of-type { padding: 14px; margin-right: 14px; gap: 10px; }
+  .guide-page .guide-zone:nth-child(even) .zone-copy { order: initial; }
+  .plates a { font-size: 18px; gap: 12px; }
+  .guide-page .guide-zone { gap: 30px; }
+  .print { width: 100%; }
+}

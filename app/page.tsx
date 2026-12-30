@@ -1,4 +1,7 @@
+import { Photograph, ListeningRoom } from "./gallery";
+import "./gallery.css";
 import Image from "next/image";
+
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const asset = (path: string) => `${basePath}${path}`;
@@ -12,8 +15,6 @@ const zones = [
     copy: "Begin in the room where family stories are held and shared. Portraits made by Jackson photographer Richard Henry Beadle gave Black families the power to preserve how they saw themselves—and how they wanted to be remembered.",
     prompt: "Look closely: What can a room, a pose, or a photograph tell us about belonging?",
     image: "/images/interpretive/scott-ford-family-portrait.webp",
-    aspect: "1 / 1",
-    position: "50% 50%",
     alt: "Historic portrait of two members of the Scott-Ford family",
     caption: "Studio photographs of the Scott-Ford family.",
     credit: "Caption transcribed from the “Virginia Scott-Ford: The Work of Care” panel.",
@@ -27,8 +28,6 @@ const zones = [
     copy: "Clothing carried meaning. What people wore to church, work, celebrations, and portrait studios expressed skill, aspiration, respectability, pleasure, and personal style.",
     prompt: "Notice the details: fabric, hats, posture, and the care involved in being seen.",
     image: "/images/those-who-stayed/zones/fashion-bessie.jpg",
-    aspect: "22 / 43",
-    position: "50% 50%",
     alt: "Studio portrait of Ms. Bessie Shader wearing a patterned dress and elaborate hat",
     caption: "Ms. Bessie Shader, ca. 1918",
     credit: "Caption transcribed from the “Made, Mended, Worn” panel.",
@@ -42,8 +41,6 @@ const zones = [
     copy: "The kitchen table was more than a place to eat. Here, families prepared food, stretched resources, exchanged news, raised funds, made plans, and passed knowledge between generations.",
     prompt: "Listen for the conversations that turn an ordinary table into community infrastructure.",
     image: "/images/those-who-stayed/zones/kitchen-barbecue.jpg",
-    aspect: "63 / 74",
-    position: "50% 50%",
     alt: "A group of women gathered around a table at an outdoor barbecue",
     caption: "Barbecue at “Ms. Mitchell’s” in 1958.",
     credit: "Caption transcribed from the “Around the Kitchen Table” panel.",
@@ -57,8 +54,6 @@ const zones = [
     copy: "Black midwives attended births, cared for mothers and infants, shared supplies, and carried practical knowledge from woman to woman. Their work rested on trust, experience, and enduring relationships.",
     prompt: "Consider care as expertise: Who teaches it, who receives it, and how does it survive?",
     image: "/images/those-who-stayed/zones/midwives-pillars.jpg",
-    aspect: "83 / 62",
-    position: "50% 50%",
     alt: "Eliza Farish Pillars speaking to a large gathering of Mississippi midwives",
     caption: "Eliza Farish Pillars addressing a gathering of Mississippi midwives, circa 1930s",
     credit: "Pillars worked between state public health and community practice. Caption transcribed from the “Who Could Practice?” panel.",
@@ -72,8 +67,6 @@ const zones = [
     copy: "Neighborhood stores supplied daily necessities, extended informal credit, circulated news, and created livelihoods. Commerce on and around Farish Street connected household survival to a wider Black business community.",
     prompt: "A grocery store can also be a network: What moves through it besides goods?",
     image: "/images/those-who-stayed/zones/commerce-juke.jpg",
-    aspect: "7 / 10",
-    position: "50% 50%",
     alt: "Two patrons dancing together inside a juke joint",
     caption: "Patrons dancing at a Juke Joint, 1939",
     credit: "Caption transcribed from the “Where We Gathered” panel.",
@@ -87,8 +80,6 @@ const zones = [
     copy: "Barbershops and beauty salons joined enterprise with artistry. They were places to shape an appearance, earn a living, trade information, debate events, and spend time in trusted company.",
     prompt: "Think about the chair as both workplace and gathering place.",
     image: "/images/those-who-stayed/zones/barber-conic.jpg",
-    aspect: "80 / 77",
-    position: "50% 50%",
     alt: "Historic exterior of Conic’s Beauty-Barber Supply storefront",
     caption: "Conic’s Beauty-Barber Supply storefront",
     credit: "Caption transcribed from the “In the Chair” panel.",
@@ -102,8 +93,6 @@ const zones = [
     copy: "Labor happened across fields, kitchens, yards, washhouses, workshops, and city businesses. Paid and unpaid work sustained families while linking rural Mississippi to Jackson’s neighborhood economy.",
     prompt: "Ask which kinds of labor history records—and which kinds it too often overlooks.",
     image: "/images/those-who-stayed/zones/labor-farish-business.jpg",
-    aspect: "147 / 121",
-    position: "50% 50%",
     alt: "Workers gathered inside a Farish Street business",
     caption: "Farish Street business interior scene, 20th century",
     credit: "Caption transcribed from the “Work Close to Home” panel.",
@@ -117,8 +106,6 @@ const zones = [
     copy: "The porch was a threshold: private and public, restful and productive. People shelled vegetables, repaired clothing, watched children, greeted neighbors, exchanged news, and let conversation unfold.",
     prompt: "Pause here. What becomes possible in a space that belongs to both home and community?",
     image: "/images/those-who-stayed/zones/family-automobile.jpg",
-    aspect: "2000 / 1267",
-    position: "50% 50%",
     alt: "Children standing beside an automobile outside the Scott-Ford Houses",
     caption: "Carrie-Belle Ford Oatis’s children outside the Scott-Ford Houses",
     credit: "Caption transcribed from the Scott-Ford family photograph panel.",
@@ -132,8 +119,6 @@ const zones = [
     copy: "Black churches were more than places of worship. They supported education, music, mutual aid, civic participation, organizing, and collective action through repeated acts of care.",
     prompt: "Notice how faith, service, and public life meet in the same space.",
     image: "/images/those-who-stayed/zones/church-group.jpg",
-    aspect: "2000 / 1267",
-    position: "50% 50%",
     alt: "Historic photograph of a congregation gathered outside a Black church",
     caption: "Congregants gathered outside a Black church in Jackson.",
     credit: "Shown in “Community Spaces and Churches”; the panel does not identify the congregation.",
@@ -147,8 +132,6 @@ const zones = [
     copy: "These rooms and gathering places reveal care as an everyday practice: feeding, teaching, tending, making, worshipping, listening, and staying connected. The story continues in what descendants and neighbors choose to remember and protect.",
     prompt: "What practice of care will you carry with you from this exhibition?",
     image: "/images/those-who-stayed/zones/harrison-preservation.jpg",
-    aspect: "63 / 62",
-    position: "50% 50%",
     alt: "Dr. Alferdteen Harrison standing inside a Scott-Ford House before restoration",
     caption: "Dr. Alferdteen Harrison inside the Scott-Ford Houses prior to restoration",
     credit: "Caption transcribed from the “Virginia Scott-Ford: The Work of Care” panel.",
@@ -248,41 +231,35 @@ export default function Home() {
           <Image src={asset("/images/those-who-stayed/wordmark-blue.png")} width={1056} height={274} alt="Those Who Stayed" priority />
         </a>
         <nav aria-label="Exhibition guide">
-          <a href="#journey">Journey</a>
-          <a href="#living-room">Zones</a>
-          <a href="#reflection">Reflect</a>
+          <a href="#journey">All zones</a>
+          <a href="#listen">Listen</a>
           <a href="#visit">Visit</a>
         </nav>
       </header>
 
-      <section className="water-threshold water-opening" aria-labelledby="opening-title">
-        <div className="water-art" aria-hidden="true"><Image src={asset("/images/those-who-stayed/water-wave.png")} fill alt="" priority sizes="100vw" /></div>
-        <div className="water-rings" aria-hidden="true"><i /><i /><i /></div>
-        <div className="hero-street" aria-hidden="true"><Image src={asset("/images/those-who-stayed/farish-street-cutout.png")} fill alt="" priority sizes="(max-width: 800px) 80vw, 38vw" /></div>
-        <div className="water-copy">
-          <p className="guide-kicker">A digital guide to the exhibition</p>
-          <h1 id="opening-title" className="visually-hidden">Those Who Stayed</h1>
-          <Image className="hero-wordmark" src={asset("/images/those-who-stayed/wordmark-blue.png")} width={1056} height={274} alt="" priority />
-          <p className="hero-subtitle">Faith, family, work, creativity, and community in Jackson’s historic Farish Street neighborhood.</p>
-          <p>Move through the exhibition zone by zone, explore the stories behind the objects and photographs, and pause with questions to carry into the gallery.</p>
-          <a className="guide-enter" href="#journey">Enter the exhibition <span aria-hidden="true">↓</span></a>
+      <section className="cover" aria-labelledby="opening-title">
+        <div>
+          <p className="folio">Farish Street · Jackson, Mississippi</p>
+          <h1 id="opening-title"><Image src={asset("/images/those-who-stayed/wordmark-white.png")} width={1056} height={274} alt="Those Who Stayed" preload /></h1>
+          <p>Who kept a neighborhood together? Follow the Scott-Ford family from the front porch to the streets of Black Jackson.</p>
+          <a href="#living-room">Begin the tour <span aria-hidden="true">↓</span></a>
+          <a href="#journey">Browse all ten zones</a>
         </div>
+        <figure>
+          <Image src={asset(zones[7].image)} width={2000} height={1267} alt={zones[7].alt} preload />
+          <figcaption>{zones[7].caption}</figcaption>
+        </figure>
       </section>
 
-      <section id="journey" className="guide-intro">
-        <Image className="journey-street" src={asset("/images/those-who-stayed/farish-street-cutout.png")} width={401} height={1115} alt="Historic Farish Street with the Booker T sign and parked automobiles" />
+      <nav id="journey" className="plates" aria-labelledby="contents-title">
+        <p className="folio">Exhibition guide</p>
+        <h2 id="contents-title">Find your place in the gallery</h2>
         <div>
-          <p className="guide-kicker">Those Who Stayed</p>
-          <h2>Move through the spaces where community was made.</h2>
+          {zones.map(zone => <a key={zone.id} href={`#${zone.id}`}>
+            <Image src={asset(zone.image)} alt="" width={80} height={80} />
+            <span>{zone.number}</span>{zone.title}
+          </a>)}
         </div>
-        <div>
-          <p>This guide follows the physical exhibition from room to room. Each zone is a way into the relationships, labor, knowledge, and creativity that sustained Black Jackson.</p>
-          <p className="guide-instruction">Scroll in order, or choose a zone below while you move through the gallery.</p>
-        </div>
-      </section>
-
-      <nav className="zone-index" aria-label="Exhibition zones">
-        {zones.map((zone) => <a key={zone.id} href={`#${zone.id}`}><span>{zone.number}</span>{zone.title}</a>)}
       </nav>
 
       <div className="guide-zones">
@@ -291,10 +268,7 @@ export default function Home() {
           const details = zoneDetails[zone.id];
           return (
             <section id={zone.id} className={`guide-zone tone-${zone.tone}`} key={zone.id} aria-labelledby={`${zone.id}-title`}>
-              <div className="zone-image" style={{ aspectRatio: zone.aspect }}>
-                <Image src={asset(zone.image)} fill sizes="(max-width: 800px) 100vw, 43vw" alt={zone.alt} style={{ objectPosition: zone.position }} />
-                <div className="zone-caption"><strong>{zone.caption}</strong><span>{zone.credit}</span></div>
-              </div>
+              <Photograph src={asset(zone.image)} alt={zone.alt} caption={zone.caption} credit={zone.credit} />
               <div className="zone-copy">
                 <div className="zone-number"><span>Zone</span>{zone.number}</div>
                 <p className="guide-kicker">{zone.eyebrow}</p>
@@ -303,6 +277,7 @@ export default function Home() {
                 <div className="zone-deep-dive">
                   {details.story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                 </div>
+                {zone.id === "midwives" && <ListeningRoom />}
                 <details className="zone-explore">
                   <summary><span>Explore this zone</span><b aria-hidden="true">+</b></summary>
                   <div className="zone-explore-grid">
@@ -317,6 +292,7 @@ export default function Home() {
                   </div>
                 </details>
                 <aside><span>While you’re here</span><p>{zone.prompt}</p></aside>
+                <a className="return-index" href="#journey">All zones ↑</a>
                 {next && <a className="zone-next" href={`#${next.id}`}>Next: {next.title} <span aria-hidden="true">↓</span></a>}
               </div>
             </section>

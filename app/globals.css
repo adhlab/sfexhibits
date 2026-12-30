@@ -2862,7 +2862,7 @@ body { text-rendering: optimizeLegibility; }
 @media (max-width: 800px) {
   .guide-header { height: 82px; padding: 20px 22px; }
   .guide-logo { width: 180px; }
-  .guide-header nav a:not(:first-child):not(:last-child) { display: none; }
+  .guide-header nav { align-items: center; }
   .guide-header nav { gap: 18px; }
   .water-copy { width: calc(100% - 44px); padding-top: 135px; }
   .water-note { display: none; }
