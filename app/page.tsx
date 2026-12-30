@@ -1,3 +1,4 @@
+import { CloseLook, FamilyTree, Harrison } from "./close-look";
 import { Gallery, Album, Index, Photograph, ListeningRoom, Progress } from "./gallery";
 import "./gallery.css";
 import Image from "next/image";
@@ -14,7 +15,7 @@ const zones = [
     title: "The Living Room & Richard Beadle",
     copy: "Begin in the room where family stories are held and shared. Portraits made by Jackson photographer Richard Henry Beadle gave Black families the power to preserve how they saw themselves—and how they wanted to be remembered.",
     prompt: "Look closely: What can a room, a pose, or a photograph tell us about belonging?",
-    image: "/images/interpretive/scott-ford-family-portrait.webp",
+    image: "/images/those-who-stayed/zones/portrait.png",
     alt: "Historic portrait of two members of the Scott-Ford family",
     caption: "Studio photographs of the Scott-Ford family.",
     credit: "Caption transcribed from the “Virginia Scott-Ford: The Work of Care” panel.",
@@ -27,7 +28,7 @@ const zones = [
     title: "Fashion & Self-Presentation",
     copy: "Clothing carried meaning. What people wore to church, work, celebrations, and portrait studios expressed skill, aspiration, respectability, pleasure, and personal style.",
     prompt: "Notice the details: fabric, hats, posture, and the care involved in being seen.",
-    image: "/images/those-who-stayed/zones/fashion-bessie.jpg",
+    image: "/images/those-who-stayed/zones/bessie.png",
     alt: "Studio portrait of Ms. Bessie Shader wearing a patterned dress and elaborate hat",
     caption: "Ms. Bessie Shader, ca. 1918",
     credit: "Caption transcribed from the “Made, Mended, Worn” panel.",
@@ -40,7 +41,7 @@ const zones = [
     title: "Around the Kitchen Table",
     copy: "The kitchen table was more than a place to eat. Here, families prepared food, stretched resources, exchanged news, raised funds, made plans, and passed knowledge between generations.",
     prompt: "Listen for the conversations that turn an ordinary table into community infrastructure.",
-    image: "/images/those-who-stayed/zones/kitchen-barbecue.jpg",
+    image: "/images/those-who-stayed/zones/barbecue.png",
     alt: "A group of women gathered around a table at an outdoor barbecue",
     caption: "Barbecue at “Ms. Mitchell’s” in 1958.",
     credit: "Caption transcribed from the “Around the Kitchen Table” panel.",
@@ -63,12 +64,12 @@ const zones = [
     number: "05",
     id: "commerce",
     eyebrow: "Provision and exchange",
-    title: "Food, Commerce & the Grocery Store",
+    title: "Commerce, Music & Gathering Places",
     copy: "Neighborhood stores supplied daily necessities, extended informal credit, circulated news, and created livelihoods. Commerce on and around Farish Street connected household survival to a wider Black business community.",
-    prompt: "A grocery store can also be a network: What moves through it besides goods?",
-    image: "/images/those-who-stayed/zones/commerce-juke.jpg",
-    alt: "Two patrons dancing together inside a juke joint",
-    caption: "Patrons dancing at a Juke Joint, 1939",
+    prompt: "Compare the signs on the store with the Alamo Theatre calendar. How did businesses invite people through the door?",
+    image: "/images/those-who-stayed/zones/store.png",
+    alt: "A passerby outside a wooden store with signs advertising cold remedies",
+    caption: "Roadside store and juke joint, Farish Street, circa 1930s",
     credit: "Caption transcribed from the “Where We Gathered” panel.",
     tone: "gold",
   },
@@ -79,7 +80,7 @@ const zones = [
     title: "Barber & Beauty Culture",
     copy: "Barbershops and beauty salons joined enterprise with artistry. They were places to shape an appearance, earn a living, trade information, debate events, and spend time in trusted company.",
     prompt: "Think about the chair as both workplace and gathering place.",
-    image: "/images/those-who-stayed/zones/barber-conic.jpg",
+    image: "/images/those-who-stayed/zones/conic.png",
     alt: "Historic exterior of Conic’s Beauty-Barber Supply storefront",
     caption: "Conic’s Beauty-Barber Supply storefront",
     credit: "Caption transcribed from the “In the Chair” panel.",
@@ -105,7 +106,7 @@ const zones = [
     title: "The Front Porch",
     copy: "The porch was a threshold: private and public, restful and productive. People shelled vegetables, repaired clothing, watched children, greeted neighbors, exchanged news, and let conversation unfold.",
     prompt: "Pause here. What becomes possible in a space that belongs to both home and community?",
-    image: "/images/those-who-stayed/zones/family-automobile.jpg",
+    image: "/images/those-who-stayed/zones/children.png",
     alt: "Children standing beside an automobile outside the Scott-Ford Houses",
     caption: "Carrie-Belle Ford Oatis’s children outside the Scott-Ford Houses",
     credit: "Caption transcribed from the Scott-Ford family photograph panel.",
@@ -118,10 +119,10 @@ const zones = [
     title: "Churches as Community Space",
     copy: "Black churches were more than places of worship. They supported education, music, mutual aid, civic participation, organizing, and collective action through repeated acts of care.",
     prompt: "Notice how faith, service, and public life meet in the same space.",
-    image: "/images/those-who-stayed/zones/church-group.jpg",
-    alt: "Historic photograph of a congregation gathered outside a Black church",
-    caption: "Congregants gathered outside a Black church in Jackson.",
-    credit: "Shown in “Community Spaces and Churches”; the panel does not identify the congregation.",
+    image: "/images/those-who-stayed/zones/church-mt-helm.jpg",
+    alt: "Wooden church with a raised entrance and a row of tall windows",
+    caption: "A church seen from the street.",
+    credit: "Those Who Stayed exhibition photograph. Congregation unconfirmed.",
     tone: "plum",
   },
   {
@@ -236,6 +237,7 @@ export default function Home() {
         </a>
         <nav aria-label="Exhibition guide">
           <a href="#journey">All zones</a>
+          <a href="#family">Family tree</a>
           <a href="#listen">Listen</a>
           <a href="#visit">Visit</a>
         </nav>
@@ -270,6 +272,7 @@ export default function Home() {
                 <p className="guide-kicker">{zone.eyebrow}</p>
                 <h2 id={`${zone.id}-title`}>{zone.title}</h2>
                 <p className="zone-text">{zone.copy}</p>
+                {zone.id === "front-porch" ? <a className="zone-next" href="#family">Explore the family tree ↓</a> : <CloseLook id={zone.id} />}
                 <div className="zone-deep-dive">
                   {details.story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                 </div>
@@ -288,14 +291,17 @@ export default function Home() {
                   </div>
                 </details>
                 <aside><span>While you’re here</span><p>{zone.prompt}</p></aside>
+                {zone.id === "reflection" && <a className="zone-next" href="#harrison">Meet Dr. Harrison ↓</a>}
                 <a className="return-index" href="#journey">Back to all zones ↑</a>
-                {next && <a className="zone-next" href={`#${next.id}`}>Next: {next.title} <span aria-hidden="true">↓</span></a>}
+                {next && zone.id !== "front-porch" && <a className="zone-next" href={`#${next.id}`}>Next: {next.title} <span aria-hidden="true">↓</span></a>}
               </div>
+              {zone.id === "front-porch" && <FamilyTree />}
             </section>
           );
         })}
       </div>
 
+      <Harrison />
       <section className="water-threshold water-closing" aria-labelledby="closing-title">
         <div className="water-art" aria-hidden="true"><Image src={asset("/images/those-who-stayed/water-wave.png")} fill alt="" sizes="100vw" /></div>
         <div className="water-rings" aria-hidden="true"><i /><i /><i /></div>
@@ -310,7 +316,7 @@ export default function Home() {
       <section id="visit" className="guide-visit">
         <Image className="visit-sign" src={asset("/images/those-who-stayed/farish-sign.png")} width={382} height={338} alt="Farish Street Historic District street sign" />
         <div><p className="guide-kicker">Continue in person</p><h2>Visit <em>Those Who Stayed</em></h2></div>
-        <div><p><strong>Smith Robertson Museum</strong><br />528 Bloom Street<br />Jackson, Mississippi 39202</p><a href="https://www.jacksonms.gov/government/parks-and-recreation/smith-robertson-museum/">Plan your visit ↗</a></div>
+        <div><p><strong>Smith Robertson Museum</strong><br />528 Bloom Street<br />Jackson, Mississippi 39202</p><a href="https://jacksonms.gov/government/city-departments/human-and-cultural-services/cultural-services/smith-robertson-museum/">Plan your visit ↗</a></div>
       </section>
 
       <footer className="guide-footer">

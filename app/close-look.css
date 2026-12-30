@@ -1,0 +1,67 @@
+.study, .kin { color: #112a48; background: #fffaf0; padding: clamp(16px,2vw,36px); border-top: 3px solid var(--zone); margin-top: 26px; }
+.study h3, .kin h3 { font: 400 clamp(26px,2.4vw,42px)/1.1 Georgia,serif; margin: 8px 0 18px; }
+.study h4, .kin h4 { font: italic 25px/1.2 Georgia,serif; margin: 18px 0 8px; }
+.study p:not(.folio), .kin p:not(.folio) { line-height: 1.6; margin-block: 14px; }
+.study .folio, .kin .folio { color: var(--zone); }
+.study details, .kin details { margin-top: 18px; border-top: 1px solid #10265040; padding-top: 14px; }
+.study summary, .kin summary { cursor: pointer; font-weight: 600; }
+.study a, .kin a { text-decoration: underline; text-underline-offset: 4px; font-size: 14px; }
+.study small, .kin small { display: block; line-height: 1.5; }
+.study details img { width: 100%; max-height: 50vh; object-fit: contain; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 12px 18px; }
+.choices button { font-size: 14px; border-radius: 24px; border: 1px solid var(--zone); min-height: 44px; padding: 8px 14px; }
+.choices button:hover, .choices button[aria-pressed=true] { color: white; background: var(--zone); }
+.detail-window { position: relative; overflow: hidden; aspect-ratio: 1.8; }
+.detail-window img { position: absolute; max-width: none; height: auto; }
+@media(prefers-reduced-motion:no-preference) {
+  .detail-window img { transition: top .5s ease, left .5s ease; }
+}
+#front-porch .print { position: static; }
+.kin { grid-column: 1/-1; order: 3; display: grid; grid-template-columns: 52% 1fr; gap: 4vw; align-items: start; }
+.chart { position: relative; box-shadow: 0 8px 28px #0e28461a; }
+.chart img { width: 100%; height: auto; display: block; }
+.chart button { position: absolute; border-radius: 10px; }
+.chart button:hover, .chart button:focus-visible, .chart button[aria-pressed=true] { box-shadow: 0 0 0 3px #c17818; background: #ffc04c26; }
+.kin-reader { position: sticky; top: 120px; }
+.kin select { display: block; width: 100%; border: 1px solid #416b5b; padding: 12px; font-size: 16px; margin-top: 10px; }
+.kin-reader > .zone-next { display: block; }
+@media(min-width: 1051px) and (max-width: 1240px) {
+  .guide-page .route { left: 45%; }
+  .guide-page .route a { padding-inline: 6px; }
+}
+@media(max-width: 1240px) {
+  .guide-page .guide-header nav:not(.route) { gap: 14px; }
+}
+@media(max-width: 800px) {
+  .kin { grid-template-columns: minmax(0,1fr); gap: 26px; padding: 10px; }
+  .kin-reader { position: static; padding: 6px; }
+  .guide-page .guide-header { flex-direction: column; gap: 4px; justify-content: center; }
+  .guide-page .guide-header nav:not(.route) { width: 100%; justify-content: space-between; gap: 4px; }
+  .guide-page .guide-logo { width: 118px; }
+}
+.filmstrip { display: flex; gap: 6px; margin-top: 12px; }
+.filmstrip button { width: min(18%,72px); padding: 3px; border: 2px solid transparent; }
+.filmstrip button[aria-pressed=true], .filmstrip button:hover { border-color: var(--zone); }
+.filmstrip img { width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; background: #eee6d9; }
+.print:has(.filmstrip) > button img { height: min(44svh,420px); background: #f4ecdb; }
+.print > button img[src$="barbecue.png"] { background: #102650; }
+@media(max-width: 800px) {
+  .print:has(.filmstrip) > button img { height: min(75vw,420px); }
+}
+.plates .preservation-link { margin-top: 28px; padding: 20px 0; }
+#harrison { --zone: #f7ca87; background: #112947; color: #fff9ed; padding: 7vw 6vw; display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: start; }
+#harrison .folio, #harrison a, #harrison summary { color: var(--zone); }
+#harrison h2 { font: 400 clamp(36px,4.6vw,80px)/1.03 Georgia,serif; letter-spacing: -.04em; margin: 20px 0; }
+#harrison h2 + p { font: italic 24px/1.35 Georgia,serif; }
+#harrison p:not(.folio) { margin-bottom: 20px; }
+#harrison p, #harrison figcaption { line-height: 1.65; }
+#harrison a { text-decoration: underline; text-underline-offset: 4px; }
+#harrison summary { cursor: pointer; }
+#harrison .choices button:is(:hover,[aria-pressed=true]) { color: #112947; }
+#harrison figure { margin: 0; }
+#harrison img { width: 100%; height: min(38vw,470px); object-fit: contain; }
+#harrison small { display: block; color: var(--zone); margin: 8px 0 12px; }
+@media(max-width:800px) {
+  #harrison { grid-template-columns: minmax(0,1fr); padding-block: 48px; }
+  #harrison img { height: 78vw; }
+}
